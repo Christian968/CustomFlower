@@ -103,7 +103,7 @@
 
       <details open>
         <summary>6 · Send</summary>
-        <div class="row"><button id="preview" class="primary">Preview</button><button id="share" class="primary">Create share link</button><button id="save-img">Save as image</button><button id="print-b">Print card</button><button id="offline-b">Offline copy</button></div>
+        <div class="row send"><button id="preview" class="primary">Preview</button><button id="share" class="primary">Create share link</button><button id="save-img">Save as image</button><button id="print-b">Print card</button><button id="offline-b">Offline copy</button></div>
         <div id="share-out" hidden>
           <input id="share-url" readonly aria-label="Share link">
           <div class="row"><button id="copy">Copy link</button><button id="native-share" hidden>Share…</button><span id="share-info" class="note"></span></div>
@@ -119,11 +119,11 @@
 
   <!-- selected-flower toolbar -->
   <div class="tools" id="sel-tools" hidden>
-    <div class="tools-row"><strong>Selected flower</strong><div id="sel-colors" class="swatches"></div></div>
+    <div class="tools-row"><strong class="tl">Selected flower</strong><div id="sel-colors" class="swatches"></div></div>
     <div class="tools-row">
       <button data-act="smaller" aria-label="Smaller">−</button><button data-act="bigger" aria-label="Bigger">+</button>
       <button data-act="front">To front</button>
-      <label class="btn" for="fl-photo">Photo in flower</label><input id="fl-photo" type="file" accept="image/*" hidden>
+      <label class="btn" for="fl-photo" title="Put a small photo in the middle of this flower">Photo</label><input id="fl-photo" type="file" accept="image/*" hidden>
       <button data-act="nophoto" id="nophoto" hidden>Remove photo</button>
       <button data-act="del" class="danger">Remove</button>
     </div>

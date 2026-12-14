@@ -218,3 +218,48 @@ input.mono{width:72px;text-align:center;text-transform:uppercase;letter-spacing:
 @keyframes showAt{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
 @keyframes letterup{to{transform:translateY(-120px)}}
 .env-back{margin-top:18px}
+
+/* ---------- phones ---------- */
+@media(max-width:779px){
+  .stage-wrap{background:var(--bg1);margin:0 calc(-1 * clamp(10px,3vw,20px));padding:8px clamp(10px,3vw,20px) 10px;border-bottom:1px solid var(--line-ui)}
+  .top{padding:14px 12px 0}
+  .top p{font-size:.85rem}
+  .panel{padding:2px 14px 14px}
+  .tools{padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:4px}
+  .tools .tl,.tools small{display:none}
+  .tools .sw{width:30px;height:30px}
+  .tools .swatches{justify-content:center;gap:6px}
+  .tools-row{gap:5px}
+  .tools button,.tools .btn{padding:8px 10px;min-height:40px;font-size:.85rem}
+  .tools input{min-height:40px;padding:8px 12px}
+  body.has-tools{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  .sw{width:32px;height:32px}
+  .row{gap:6px}
+  .row button:not(.sw){flex:1 1 auto}
+  .chips{gap:6px}
+  .photo-list div{width:calc(50% - 6px)}.photo-list img{width:100%;height:auto;aspect-ratio:1}
+  .daycard{padding:8px 10px}
+  .envelope{width:min(340px,88vw)}
+  #reveal{max-width:100%}
+  .letter{margin:16px 0}
+}
+@media(max-width:380px){
+  .palette{grid-template-columns:repeat(3,1fr)}
+  .enter{padding:12px 34px}
+}
+
+@media(max-width:779px){
+  button,.btn{min-height:46px;border-radius:8px}
+  .row.send{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .row.send .primary{grid-column:1/-1}
+  .row.send button{padding:8px 6px;font-size:.82rem;line-height:1.15}
+  #share-out .row button{flex:1 1 40%}
+  #reveal .row.center{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+  #reveal .row.center .primary{grid-column:1/-1}
+  #reveal .row.center button{padding:8px 6px;font-size:.85rem}
+  .env-back{width:min(340px,88vw)}
+  #env-reset{flex:none}
+  .photo-list input{min-height:40px}
+  .chip{min-height:42px;padding:8px 14px}
+  summary{min-height:50px}
+}

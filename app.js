@@ -540,7 +540,7 @@ function askPassword(kind, code) {
 /* ---------- birth month flowers + flower of the day ---------- */
 function initExtras() {
   const opts = '<option value="">Birth month</option>' + MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
-  $('#bm-you').innerHTML = opts.replace('Birth month', 'Your birth month'); $('#bm-them').innerHTML = opts.replace('Birth month', 'Their birth month');
+  $('#bm-you').innerHTML = opts.replace('Birth month', 'Your month'); $('#bm-them').innerHTML = opts.replace('Birth month', 'Their month');
   $('#bm-add').onclick = () => {
     [[$('#bm-you').value, .38], [$('#bm-them').value, .62]].forEach(([m, x]) => {
       if (m === '' || S.fl.length >= MAX_FLOWERS) return; const [name, mean, t, c] = BIRTH[+m];
