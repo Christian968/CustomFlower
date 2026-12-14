@@ -74,6 +74,11 @@
         <h3>Seal</h3>
         <div class="row"><div id="seals" class="chips"></div><input id="seal-m" class="mono" maxlength="2" placeholder="AB" aria-label="Monogram"></div>
         <div id="seal-colors" class="swatches"></div>
+        <h3>Envelope</h3>
+        <div id="env-prev" class="env-prev" aria-hidden="true"></div>
+        <div id="envs" class="chips"></div>
+        <div class="row"><div id="env-colors" class="swatches"></div><button id="env-reset">Style color</button></div>
+        <label class="check"><input id="env-stamp" type="checkbox"> Heart stamp</label>
       </details>
 
       <details>
@@ -139,9 +144,10 @@
 
 <!-- ============ GIFT VIEW ============ -->
 <div id="gift" hidden>
-  <div id="envelope" class="envelope" role="button" tabindex="0">
-    <div class="flap"></div><div class="seal" id="seal"></div>
-    <p>A gift for <b id="env-to"></b><br><small id="env-sub">tap to open</small></p>
+  <div id="env-wrap" class="env-wrap">
+    <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Open the gift"><div id="env-art"></div></div>
+    <p class="env-cap">A gift for <b id="env-to"></b><br><small id="env-sub">tap to open</small></p>
+    <button id="back-env" class="env-back" hidden>Back to editing</button>
   </div>
   <div id="reveal" hidden>
     <div id="gift-stage" class="stage"></div>

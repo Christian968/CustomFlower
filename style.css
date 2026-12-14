@@ -103,15 +103,7 @@ textarea.paper{padding:10px 14px;border-radius:8px;resize:vertical;margin:10px 0
 .card{background:#fff;border:1px solid var(--line-ui);border-radius:4px;padding:28px;max-width:380px;width:100%;text-align:center}
 .card h2{font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:1rem}
 .card form{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.envelope{margin-top:10vh;width:min(340px,92vw);height:260px;background:#fff;border:1px solid var(--line-ui);border-radius:2px;position:relative;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:0 12px 22px;transition:transform .3s;animation:bob 3s ease-in-out infinite;overflow:hidden}
-.envelope:hover{transform:scale(1.03)}
 .envelope.shake{animation:shake .5s}
-.flap{position:absolute;top:0;left:0;right:0;height:110px;background:#f1ece8;clip-path:polygon(0 0,100% 0,50% 100%)}
-.seal{position:absolute;top:78px;left:50%;transform:translateX(-50%);width:56px;height:56px}
-.seal svg{display:block;width:100%;height:100%}
-.seal.dot{top:96px;width:14px;height:14px;border-radius:50%;background:var(--rose)}
-.seal.locked{filter:grayscale(1);opacity:.55}
-.seal.dot.locked{border-radius:2px;width:16px;height:12px;filter:none;opacity:1}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 #reveal{width:100%;max-width:580px;animation:rise .9s ease both;position:relative}
@@ -131,7 +123,7 @@ textarea.paper{padding:10px 14px;border-radius:8px;resize:vertical;margin:10px 0
 .meanings .m i{opacity:.8}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:380px){.palette{grid-template-columns:repeat(3,1fr)}.panel{padding:4px 10px 12px}}
-@media(max-height:520px) and (orientation:landscape){.envelope{margin-top:2vh}}
+@media(max-height:520px) and (orientation:landscape){.env-wrap{margin-top:calc(min(340px,92vw)*.42)}}
 @media print{.tools{display:none}}
 @media(max-height:520px) and (orientation:landscape){
   .tools{left:auto;right:8px;bottom:8px;transform:none;width:min(420px,52vw);padding:8px;gap:4px;border-radius:14px}
@@ -203,3 +195,26 @@ input.mono{width:72px;text-align:center;text-transform:uppercase;letter-spacing:
 @keyframes grow2{from{opacity:0;transform:scale(.4)}}
 .enter{padding:12px 46px;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem}
 .landing small{display:block;margin-top:14px;opacity:.5;min-height:1.2em}
+
+/* ---------- envelope ---------- */
+.env-wrap{margin-top:calc(min(340px,92vw)*.5);display:flex;flex-direction:column;align-items:center}
+.envelope{width:min(340px,92vw);aspect-ratio:340/230;cursor:pointer;animation:bob 3s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.envelope.shake{animation:shake .5s}
+.envelope.opening{animation:none;cursor:default}
+.env-svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 6px #0002)}
+.env-cap{text-align:center;margin:22px 0 0;line-height:1.5}
+.envelope.locked .env-seal{filter:grayscale(1);opacity:.55}
+.env-prev{width:min(220px,70%);margin:30px 0 8px}
+.env-prev .env-svg{filter:none}
+.env-flap-top,.env-flap-in{transform-origin:50% 0;transform-box:fill-box}
+.env-flap-in{opacity:0}
+.opening .env-seal{opacity:0;transition:opacity .25s}
+.opening .env-flap-top,.opening .env-flap-in{animation:flapflip .8s ease-in-out forwards}
+.opening .env-flap-top{animation:flapflip .8s ease-in-out forwards,hideAt .8s steps(1,end) forwards}
+.opening .env-flap-in{animation:flapflip .8s ease-in-out forwards,showAt .8s steps(1,end) forwards}
+.opening .env-letter{animation:letterup .75s .55s ease-out forwards}
+@keyframes flapflip{to{transform:scaleY(-1)}}
+@keyframes hideAt{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes showAt{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+@keyframes letterup{to{transform:translateY(-120px)}}
+.env-back{margin-top:18px}

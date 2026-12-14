@@ -9,7 +9,7 @@ const FONTS = [['classic', 'Classic'], ['script', 'Script'], ['hand', 'Handwritt
 const MAX_FLOWERS = 18, MAX_PHOTOS = 6, MAX_FLOWER_PHOTOS = 4;
 const STYLES = [['color', 'Color'], ['pressed', 'Pressed flower']];
 const LAYOUTS = [['polaroid', 'Polaroids'], ['strip', 'Photo strip']];
-const SEALS = [['none', 'None'], ['wax', 'Wax'], ['stamp', 'Stamp']];
+const SEALS = [['none', 'None'], ['wax', 'Wax'], ['heart', 'Heart'], ['stamp', 'Stamp']];
 const SEAL_COLORS = ['#b3263e', '#7a2a3a', '#2d3a4a', '#3d7d48', '#c9741f', '#5f43a8'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // traditional birth flower, short meaning, closest drawn flower, color
@@ -22,14 +22,24 @@ const BIRTH = [
   ['Chrysanthemum', 'loyalty and joy', 'peony', '#ffd54f'], ['Narcissus', 'hope and good wishes', 'cherry', '#ffffff'],
 ];
 
+const HEART = 'M50 86C18 64 8 42 20 27C31 14 46 20 50 32C54 20 69 14 80 27C92 42 82 64 50 86Z';
+const ENVS = {
+  classic:  { n: 'Classic', env: 'classic',     paper: '#ffffff', flap: '#f1ece8', ink: '#2b2b2b', acc: '#3a3a3a', lining: 'plain',   stamp: false },
+  love:     { n: 'Love letter', paper: '#fbdde2', flap: '#f6c3cc', ink: '#8a2a3f', acc: '#c62a47', lining: 'hearts',  stamp: true },
+  kraft:    { n: 'Kraft',       paper: '#e2c49a', flap: '#d6b687', ink: '#4a3320', acc: '#8a5a2b', lining: 'plain',   stamp: false },
+  airmail:  { n: 'Airmail',     paper: '#ffffff', flap: '#f4f4f4', ink: '#1f3a6b', acc: '#c62a47', lining: 'stripes', stamp: true },
+  midnight: { n: 'Midnight',    paper: '#1f2740', flap: '#2b3555', ink: '#f2dfa5', acc: '#f2dfa5', lining: 'dots',    stamp: false },
+  vintage:  { n: 'Vintage',     paper: '#efe3cf', flap: '#e4d3b3', ink: '#5a3d2b', acc: '#8a3b2b', lining: 'lines',   stamp: true },
+};
+const ENV_COLORS = ['#fbdde2', '#e2c49a', '#dfe9f5', '#e3efe0', '#e9e0f5', '#f6e7c1', '#1f2740', '#ffffff'];
 const THEMES = {
   classic:    { n: 'Classic',     bg: ['#fbf8f6', '#fbf8f6'], stage: ['#ffffff', '#f4eeea'], accent: '#3a3a3a', wrap: 'paper',  paper: '#f7c6d0', lp: 'cream',  font: 'classic', color: '#e8506a', starter: '' },
-  valentine:  { n: 'Valentine',   bg: ['#fdf6f7', '#fdf6f7'], stage: ['#ffffff', '#f9e4e8'], accent: '#b3263e', wrap: 'paper',  paper: '#e8506a', lp: 'floral', font: 'script',  color: '#c62a47', starter: 'Every day with you feels like Valentine’s Day. Thank you for being mine.' },
-  birthday:   { n: 'Birthday',    bg: ['#fffcf3', '#fffcf3'], stage: ['#ffffff', '#fff3d1'], accent: '#c9741f', wrap: 'jar',    paper: '#fff3d6', lp: 'blue',   font: 'hand',    color: '#ffd54f', starter: 'Happy birthday! I hope today is full of everything that makes you smile.' },
-  anniversary:{ n: 'Anniversary', bg: ['#f9f7fd', '#f9f7fd'], stage: ['#ffffff', '#ece5f9'], accent: '#5f43a8', wrap: 'vase',   paper: '#d8d0f0', lp: 'night',  font: 'script',  color: '#b388eb', starter: 'Another year, and I would choose you all over again.' },
-  sorry:      { n: 'I’m sorry',   bg: ['#f6f9fd', '#f6f9fd'], stage: ['#ffffff', '#e3edf8'], accent: '#3f6fae', wrap: 'paper',  paper: '#b7d4f0', lp: 'plain',  font: 'hand',    color: '#ffffff', starter: 'I’m sorry. You matter more to me than being right. Can we talk?' },
-  spring:     { n: 'Spring',      bg: ['#f7fbf5', '#f7fbf5'], stage: ['#ffffff', '#e8f3e4'], accent: '#3d7d48', wrap: 'basket', paper: '#e9c9a4', lp: 'floral', font: 'hand',    color: '#f48fb1', starter: 'Just a little spring for your day, because you make everything bloom.' },
-  holiday:    { n: 'Holiday',     bg: ['#f7faf7', '#f7faf7'], stage: ['#ffffff', '#f6e6e6'], accent: '#a82339', wrap: 'paper',  paper: '#cfe8d5', lp: 'kraft',  font: 'type',    color: '#c62a47', starter: 'Wishing you warmth and joy this season. You are my favorite part of it.' },
+  valentine:  { n: 'Valentine', env: 'love',   bg: ['#fdf6f7', '#fdf6f7'], stage: ['#ffffff', '#f9e4e8'], accent: '#b3263e', wrap: 'paper',  paper: '#e8506a', lp: 'floral', font: 'script',  color: '#c62a47', starter: 'Every day with you feels like Valentine’s Day. Thank you for being mine.' },
+  birthday:   { n: 'Birthday', env: 'classic',    bg: ['#fffcf3', '#fffcf3'], stage: ['#ffffff', '#fff3d1'], accent: '#c9741f', wrap: 'jar',    paper: '#fff3d6', lp: 'blue',   font: 'hand',    color: '#ffd54f', starter: 'Happy birthday! I hope today is full of everything that makes you smile.' },
+  anniversary:{ n: 'Anniversary', env: 'midnight', bg: ['#f9f7fd', '#f9f7fd'], stage: ['#ffffff', '#ece5f9'], accent: '#5f43a8', wrap: 'vase',   paper: '#d8d0f0', lp: 'night',  font: 'script',  color: '#b388eb', starter: 'Another year, and I would choose you all over again.' },
+  sorry:      { n: 'I’m sorry', env: 'classic',   bg: ['#f6f9fd', '#f6f9fd'], stage: ['#ffffff', '#e3edf8'], accent: '#3f6fae', wrap: 'paper',  paper: '#b7d4f0', lp: 'plain',  font: 'hand',    color: '#ffffff', starter: 'I’m sorry. You matter more to me than being right. Can we talk?' },
+  spring:     { n: 'Spring', env: 'vintage',      bg: ['#f7fbf5', '#f7fbf5'], stage: ['#ffffff', '#e8f3e4'], accent: '#3d7d48', wrap: 'basket', paper: '#e9c9a4', lp: 'floral', font: 'hand',    color: '#f48fb1', starter: 'Just a little spring for your day, because you make everything bloom.' },
+  holiday:    { n: 'Holiday', env: 'kraft',     bg: ['#f7faf7', '#f7faf7'], stage: ['#ffffff', '#f6e6e6'], accent: '#a82339', wrap: 'paper',  paper: '#cfe8d5', lp: 'kraft',  font: 'type',    color: '#c62a47', starter: 'Wishing you warmth and joy this season. You are my favorite part of it.' },
 };
 
 /* ---------- colour helper ---------- */
@@ -65,7 +75,7 @@ const flowerInner = (t, c, p, id) => FLOWERS[t].svg(c) + (p ?
 const flowerSVG = (t, c, p, id = 'x') => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${flowerInner(t, c, p, id)}</svg>`;
 
 /* ---------- state ---------- */
-const blank = () => ({ fl: [], wrap: 'paper', paper: PAPERS[0], theme: 'classic', lp: 'cream', font: 'classic', to: '', from: '', letter: '', photos: [], caps: [], date: '', reply: false, style: 'color', layout: 'polaroid', slow: true, seal: { t: 'none', m: '', c: SEAL_COLORS[0] } });
+const blank = () => ({ fl: [], wrap: 'paper', paper: PAPERS[0], theme: 'classic', lp: 'cream', font: 'classic', to: '', from: '', letter: '', photos: [], caps: [], date: '', reply: false, env: { s: 'classic', c: '', st: false }, style: 'color', layout: 'polaroid', slow: true, seal: { t: 'none', m: '', c: SEAL_COLORS[0] } });
 let S = blank();
 let newColor = COLORS[0], selected = -1, previewing = false, replyFor = '';
 const VW = 400, VH = 520;
@@ -83,7 +93,9 @@ function sanitize(d) {
   o.to = str(d.to, 40); o.from = str(d.from, 40); o.letter = str(d.letter, 1200);
   o.style = d.style === 'pressed' ? 'pressed' : 'color'; o.layout = d.layout === 'strip' ? 'strip' : 'polaroid'; o.slow = d.slow !== false;
   const sl = d.seal && typeof d.seal === 'object' ? d.seal : {};
-  o.seal = { t: ['wax', 'stamp'].includes(sl.t) ? sl.t : 'none', m: str(sl.m, 2).replace(/[<>&"']/g, ''), c: col(sl.c, SEAL_COLORS[0]) };
+  o.seal = { t: ['wax', 'heart', 'stamp'].includes(sl.t) ? sl.t : 'none', m: str(sl.m, 2).replace(/[<>&"']/g, ''), c: col(sl.c, SEAL_COLORS[0]) };
+  const ev = d.env && typeof d.env === 'object' ? d.env : {};
+  o.env = { s: ENVS[ev.s] ? ev.s : 'classic', c: typeof ev.c === 'string' && /^#[0-9a-f]{6}$/i.test(ev.c) ? ev.c : '', st: !!ev.st };
   o.date = typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date) ? d.date : ''; o.reply = !!d.reply;
   (Array.isArray(d.photos) ? d.photos : []).slice(0, MAX_PHOTOS).forEach((p, i) => { if (img(p)) { o.photos.push(p); o.caps.push(str(Array.isArray(d.caps) ? d.caps[i] : '', 40)); } });
   (Array.isArray(d.fl) ? d.fl : []).slice(0, MAX_FLOWERS).forEach(f => {
@@ -103,6 +115,7 @@ function paintTheme(key) {
 function applyTheme(key) {
   const t = THEMES[key]; S.theme = key;
   Object.assign(S, { wrap: t.wrap, paper: t.paper, lp: t.lp, font: t.font }); newColor = t.color;
+  S.env = { s: t.env, c: '', st: ENVS[t.env].stamp }; if (key === 'valentine' && S.seal.t === 'none') S.seal = { t: 'heart', m: S.seal.m, c: '#b3263e' };
   if (!S.letter.trim() && t.starter) S.letter = t.starter;
   paintTheme(key); syncUI(); save();
 }
@@ -220,6 +233,8 @@ $('#random').onclick = () => {
 $('#clear').onclick = () => { S.fl = []; selected = -1; draw(); updateTools(); save(); };
 ['to', 'from', 'letter'].forEach(k => $('#' + k).addEventListener('input', e => { S[k] = e.target.value; save(); }));
 $('#date').onchange = e => { S.date = e.target.value; save(); };
+$('#env-reset').onclick = () => { S.env.c = ''; syncUI(); save(); };
+$('#env-stamp').onchange = e => { S.env.st = e.target.checked; syncUI(); save(); };
 $('#slow').onchange = e => { S.slow = e.target.checked; save(); };
 $('#seal-m').oninput = e => { S.seal.m = e.target.value.replace(/[<>&"']/g, '').slice(0, 2); save(); };
 $('#reply').onchange = e => { S.reply = e.target.checked; save(); };
@@ -237,6 +252,12 @@ function syncUI() {
   chips($('#layouts'), LAYOUTS, S.layout, k => { S.layout = k; syncUI(); save(); });
   chips($('#seals'), SEALS, S.seal.t, k => { S.seal.t = k; syncUI(); save(); });
   swatches($('#seal-colors'), SEAL_COLORS, S.seal.c, c => { S.seal.c = c; syncUI(); save(); });
+  chips($('#envs'), Object.entries(ENVS).map(([k, e]) => [k, e.n]), S.env.s, k => {
+    S.env = { s: k, c: S.env.c, st: ENVS[k].stamp };
+    if (k === 'love' && S.seal.t === 'none') S.seal = { t: 'heart', m: S.seal.m, c: '#b3263e' };
+    syncUI(); save(); });
+  swatches($('#env-colors'), ENV_COLORS, S.env.c, c => { S.env.c = c; syncUI(); save(); });
+  $('#env-reset').hidden = !S.env.c; $('#env-stamp').checked = S.env.st; $('#env-prev').innerHTML = envSVG('p');
   $('#seal-m').value = S.seal.m; $('#slow').checked = S.slow;
   $('#letter').className = `paper lp-${S.lp} f-${S.font}`;
   refreshPalette(); drawPhotos(); draw(); updateTools();
@@ -328,13 +349,32 @@ function sealSVG(seal, id) {
   const c = seal.c, m = esc((seal.m || '').toUpperCase()), fs = m.length > 1 ? 30 : 38;
   const txt = col => `<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-style="italic" font-size="${fs}" fill="${col}">${m}</text>`;
   if (seal.t === 'wax') return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5C66 3 81 11 89 25C98 41 97 62 87 76C77 91 59 98 42 94C25 90 10 79 6 61C2 43 10 25 24 14C32 8 41 6 50 5Z" fill="${c}"/><circle cx="50" cy="50" r="33" fill="none" stroke="${shade(c, .35)}" stroke-width="1.5" opacity=".7"/>${txt(shade(c, .7))}</svg>`;
+  if (seal.t === 'heart') return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${HEART}" fill="${c}"/><path d="${HEART}" transform="translate(11 11) scale(.78)" fill="none" stroke="${shade(c, .35)}" stroke-width="1.6" opacity=".7"/>${txt(shade(c, .7))}</svg>`;
   let holes = ''; for (let k = 0; k < 8; k++) { const v = 9 + k * 11.7; holes += `<circle cx="${v}" cy="4" r="3.3"/><circle cx="${v}" cy="96" r="3.3"/><circle cx="4" cy="${v}" r="3.3"/><circle cx="96" cy="${v}" r="3.3"/>`; }
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><mask id="sm${id}"><rect width="100" height="100" fill="#fff"/><g fill="#000">${holes}</g></mask><rect x="3" y="3" width="94" height="94" fill="${c}" mask="url(#sm${id})"/><rect x="15" y="15" width="70" height="70" fill="none" stroke="#fff" stroke-width="1.3" opacity=".85"/>${txt('#fff')}</svg>`;
 }
-function paintSeal() {
-  const el = $('#seal');
-  if (S.seal.t === 'none') { el.className = 'seal dot'; el.innerHTML = ''; }
-  else { el.className = 'seal'; el.innerHTML = sealSVG(S.seal, 'env'); }
+const lum = hex => { const n = parseInt(hex.slice(1), 16); return (n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11; };
+function envSVG(id) {
+  const p = ENVS[S.env.s], custom = !!S.env.c, paper = S.env.c || p.paper, dark = lum(paper) < 110;
+  const flap = custom ? shade(paper, dark ? .12 : -.07) : p.flap, ink = custom ? (dark ? '#f2dfa5' : '#4a2b36') : p.ink, acc = custom ? ink : p.acc;
+  const ln = dark ? shade(paper, .3) : shade(paper, -.16), lin = p.lining, base = shade(flap, dark ? .1 : .4);
+  const pat = { plain: '', hearts: `<rect width="22" height="22" fill="${base}"/><path d="${HEART}" transform="translate(3 3) scale(.11)" fill="${acc}" opacity=".4"/><path d="${HEART}" transform="translate(14 14) scale(.11)" fill="${acc}" opacity=".4"/>`,
+    stripes: `<rect width="48" height="30" fill="#fff"/><rect x="6" width="12" height="30" fill="#c62a47" transform="skewX(0)"/><rect x="30" width="12" height="30" fill="#2a4a8a"/>`,
+    dots: `<rect width="22" height="22" fill="${base}"/><circle cx="4" cy="5" r="1.3" fill="#f2dfa5"/><circle cx="15" cy="14" r="1" fill="#f2dfa5"/>`,
+    lines: `<rect width="20" height="8" fill="${base}"/><path d="M0 .5H20" stroke="${shade(flap, -.18)}" stroke-width="1"/>` }[lin];
+  const size = lin === 'stripes' ? 'width="48" height="30" patternTransform="rotate(45)"' : lin === 'lines' ? 'width="20" height="8"' : 'width="22" height="22"';
+  const fill = lin === 'plain' ? base : `url(#ep${id})`;
+  const poly = '0.5,0.5 339.5,0.5 170,128';
+  const air = lin === 'stripes' ? `<rect x="5" y="5" width="330" height="220" fill="none" stroke="#c62a47" stroke-width="3" stroke-dasharray="14 14"/><rect x="5" y="5" width="330" height="220" fill="none" stroke="#2a4a8a" stroke-width="3" stroke-dasharray="14 14" stroke-dashoffset="14"/>` : '';
+  const name = S.to ? `<text x="170" y="204" text-anchor="middle" font-family="'Dancing Script','Segoe Script','Snell Roundhand','Brush Script MT',cursive" font-size="26" fill="${ink}">For ${esc(S.to)}</text>` : '';
+  let holes = ''; for (let k = 0; k < 6; k++) { const v = 4 + k * 8.4; holes += `<circle cx="${v}" cy="0" r="2"/><circle cx="${v}" cy="46" r="2"/><circle cx="0" cy="${v}" r="2"/><circle cx="38" cy="${v}" r="2"/>`; }
+  const stamp = S.env.st ? `<g transform="translate(288 164) rotate(4 19 23)"><mask id="es${id}"><rect width="38" height="46" fill="#fff"/><g fill="#000">${holes}</g></mask><rect x=".5" y=".5" width="37" height="45" fill="#fffdf6" mask="url(#es${id})"/><path d="${HEART}" transform="translate(6 8) scale(.26)" fill="${p.acc === '#3a3a3a' ? '#c62a47' : p.acc}"/></g>` : '';
+  const seal = S.seal.t === 'none' ? `<circle cx="170" cy="124" r="7" fill="${acc}"/>` : `<g class="env-seal-g"><svg x="142" y="96" width="56" height="56" viewBox="0 0 100 100" overflow="visible">${sealSVG(S.seal, 'e' + id).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></g>`;
+  const flapG = cls => `<g class="${cls}"><polygon points="${poly}" fill="${cls === 'env-flap-in' ? fill : flap}" stroke="${ln}"/></g>`;
+  return `<svg class="env-svg" viewBox="0 0 340 230" aria-hidden="true"><defs>${pat ? `<pattern id="ep${id}" ${size} patternUnits="userSpaceOnUse">${pat}</pattern>` : ''}</defs>` +
+    flapG('env-flap-in') + `<g class="env-letter"><rect x="22" y="14" width="296" height="190" fill="#fffdf6" stroke="#e8d9c4"/>${[44, 70, 96, 122].map(y => `<path d="M42 ${y}H298" stroke="#e8d9c4"/>`).join('')}</g>` +
+    `<rect x=".5" y=".5" width="339" height="229" fill="${paper}" stroke="${ln}"/>${air}<path d="M.5 229.5L170 118L339.5 229.5" fill="none" stroke="${ln}"/>${name}${stamp}` +
+    `<g class="env-flap-top"><polygon points="${poly}" fill="${flap}" stroke="${ln}"/></g><g class="env-seal">${seal}</g></svg>`;
 }
 
 /* ---------- full bouquet picture (image export + print) ---------- */
@@ -421,18 +461,23 @@ const fmtDate = () => new Date(S.date + 'T00:00:00').toLocaleDateString(undefine
 function show(id) { if (canSpeak) speechSynthesis.cancel(); ['landing', 'builder', 'unlock', 'gift'].forEach(x => $('#' + x).hidden = x !== id); window.scrollTo(0, 0); }
 function showGift(preview) {
   previewing = preview; clearInterval(timer); show('gift'); paintTheme(S.theme);
-  $('#reveal').hidden = true; $('#envelope').hidden = false; $('#env-to').textContent = S.to || 'you';
-  $('#back').hidden = !preview; $('#mine-btn').hidden = preview; $('#reply-btn').hidden = preview || !S.reply;
-  paintSeal(); const env = $('#envelope');
+  $('#reveal').hidden = true; $('#env-wrap').hidden = false; $('#env-to').textContent = S.to || 'you';
+  $('#back').hidden = !preview; $('#back-env').hidden = !preview; $('#mine-btn').hidden = preview; $('#reply-btn').hidden = preview || !S.reply;
+  const env = $('#envelope'); env.classList.remove('opening', 'locked'); $('#env-art').innerHTML = envSVG('g');
   const tick = () => {
     const left = dueMs() - Date.now();
     if (!preview && left > 0) {
       const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
-      $('#seal').classList.add('locked'); $('#env-sub').textContent = `Opens ${fmtDate()} · ${d}d ${h}h ${m}m ${s}s`; env.onclick = () => { env.classList.remove('shake'); void env.offsetWidth; env.classList.add('shake'); };
-    } else { $('#seal').classList.remove('locked'); $('#env-sub').textContent = 'tap to open'; env.onclick = openGift; if (left <= 0) clearInterval(timer); }
+      env.classList.add('locked'); $('#env-sub').textContent = `Opens ${fmtDate()} · ${d}d ${h}h ${m}m ${s}s`; env.onclick = () => { env.classList.remove('shake'); void env.offsetWidth; env.classList.add('shake'); };
+    } else { env.classList.remove('locked'); $('#env-sub').textContent = 'tap to open'; env.onclick = openEnvelope; if (left <= 0) clearInterval(timer); }
   };
   tick(); if (!preview && dueMs() > Date.now()) timer = setInterval(tick, 1000);
   env.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); env.onclick(); } };
+}
+function openEnvelope() {
+  const env = $('#envelope'); if (env.classList.contains('opening')) return;
+  env.classList.add('opening');
+  setTimeout(openGift, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1500);
 }
 function words(el, text, slow, t) {
   el.textContent = '';
@@ -442,7 +487,7 @@ function words(el, text, slow, t) {
   return t;
 }
 function openGift() {
-  stopSpeech(); $('#envelope').hidden = true; $('#reveal').hidden = false;
+  stopSpeech(); $('#env-wrap').hidden = true; $('#reveal').hidden = false;
   const slow = S.slow, rv = $('#reveal'); rv.classList.remove('slow'); void rv.offsetWidth;
   renderStage($('#gift-stage'), false, 'g'); $('#bubble').hidden = true;
   let t = .3; const later = (el, gap = 0) => { el.classList.add('after'); el.style.setProperty('--d', t.toFixed(2) + 's'); t += gap; };
@@ -471,8 +516,8 @@ $('#gift-stage').addEventListener('pointerdown', e => {
   b.hidden = false;
   const half = 120; b.style.left = Math.min(pr.width - half, Math.max(half, r.left + r.width / 2 - pr.left)) + 'px'; b.style.top = Math.max(40, r.top - pr.top) + 'px';
 });
-$('#preview').onclick = () => { if (!S.fl.length) return alert('Add at least one flower first.'); showGift(true); openGift(); };
-$('#back').onclick = () => { clearInterval(timer); show('builder'); syncUI(); };
+$('#preview').onclick = () => { if (!S.fl.length) return alert('Add at least one flower first.'); showGift(true); };
+$('#back').onclick = $('#back-env').onclick = () => { clearInterval(timer); show('builder'); syncUI(); };
 $('#mine-btn').onclick = () => { clearInterval(timer); history.replaceState(null, '', location.pathname + location.search); S = blank(); load(); paintTheme(S.theme); replyFor = ''; $('#reply-banner').hidden = true; show('builder'); syncUI(); };
 $('#reply-btn').onclick = () => {
   const o = S, n = blank(); Object.assign(n, { theme: o.theme, wrap: o.wrap, paper: o.paper, lp: o.lp, font: o.font, to: o.from, from: o.to });
