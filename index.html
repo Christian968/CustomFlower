@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fde3e8">
+<title>Bouquet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Dancing+Script:wght@500&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="press" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.61 0.27 0.07 0 0  0.12 0.80 0.06 0 0  0.10 0.19 0.44 0 0  0 0 0 0.92 0"/></filter></svg>
+
+<!-- ============ BUILDER ============ -->
+<div id="builder">
+  <header class="top">
+    <h1>Bouquet</h1>
+    <p>Choose flowers, write a letter, add photos, then send it.</p>
+    <p id="reply-banner" class="banner" hidden></p>
+  </header>
+
+  <div class="layout">
+    <section class="stage-wrap">
+      <div id="stage" class="stage" role="img" aria-label="Your bouquet"></div>
+      <p class="hint">Tap a flower to add it · drag to move · tap one in the bouquet to edit it</p>
+    </section>
+
+    <section class="panel">
+      <details open>
+        <summary>1 · Flowers</summary>
+        <div class="daycard"><div id="day-svg"></div><div class="day-text"><small>Flower of the day</small><b id="day-name"></b><span id="day-meaning"></span></div><button id="day-add">Add</button></div>
+        <div id="palette" class="palette"></div>
+        <div class="row"><span>Color for new flowers</span><div id="new-colors" class="swatches"></div></div>
+        <h3>Birth month flowers</h3>
+        <div class="row"><select id="bm-you" aria-label="Your birth month"></select><select id="bm-them" aria-label="Their birth month"></select><button id="bm-add">Add</button></div>
+        <p class="note">Each month gets its traditional flower, drawn as the closest match we have. Its real name is saved as the flower’s note.</p>
+        <div class="row"><button id="random">Surprise me</button><button id="clear">Clear all</button></div>
+      </details>
+
+      <details>
+        <summary>2 · Theme &amp; wrapping</summary>
+        <h3>Season / occasion theme</h3>
+        <div id="themes" class="chips"></div>
+        <h3>Illustration</h3>
+        <div id="styles" class="chips"></div>
+        <h3>Wrapping</h3>
+        <div id="wraps" class="chips"></div>
+        <h3>Color</h3>
+        <div id="papers" class="swatches"></div>
+      </details>
+
+      <details>
+        <summary>3 · Letter</summary>
+        <input id="to" placeholder="To (their name)" maxlength="40" autocomplete="off">
+        <h3>Letter paper</h3>
+        <div id="lps" class="chips"></div>
+        <h3>Handwriting</h3>
+        <div id="fonts" class="chips"></div>
+        <textarea id="letter" placeholder="Write something from the heart…" maxlength="1200" rows="8"></textarea>
+        <input id="from" placeholder="From (your name)" maxlength="40" autocomplete="off">
+        <h3>Seal</h3>
+        <div class="row"><div id="seals" class="chips"></div><input id="seal-m" class="mono" maxlength="2" placeholder="AB" aria-label="Monogram"></div>
+        <div id="seal-colors" class="swatches"></div>
+      </details>
+
+      <details>
+        <summary>4 · Photos <small>(little gifts)</small></summary>
+        <p class="note">Up to 6 photos go under the letter, as polaroids or a photo strip, each with an optional caption. You can also put a tiny photo in the middle of a flower: select a flower, then tap “Photo in flower”.</p>
+        <input id="photo-in" type="file" accept="image/*" multiple>
+        <h3>Layout</h3>
+        <div id="layouts" class="chips"></div>
+        <div id="photo-list" class="photo-list"></div>
+      </details>
+
+      <details>
+        <summary>5 · Delivery &amp; privacy <small>(optional)</small></summary>
+        <label class="field">Don’t let them open it before
+          <input id="date" type="date"></label>
+        <label class="field">Password
+          <input id="pw" type="password" placeholder="Leave empty for no password" autocomplete="new-password"></label>
+        <label class="check"><input id="slow" type="checkbox"> Reveal slowly (flowers appear one by one, the letter fades in)</label>
+        <label class="check"><input id="reply" type="checkbox"> Let them reply with a bouquet of their own</label>
+        <p class="note">The date is a gentle lock (a lovely countdown), not a vault. A password encrypts the letter, photos and bouquet inside the link. Tell them the password separately.</p>
+      </details>
+
+      <details open>
+        <summary>6 · Send</summary>
+        <div class="row"><button id="preview" class="primary">Preview</button><button id="share" class="primary">Create share link</button><button id="save-img">Save as image</button><button id="print-b">Print card</button><button id="offline-b">Offline copy</button></div>
+        <div id="share-out" hidden>
+          <input id="share-url" readonly aria-label="Share link">
+          <div class="row"><button id="copy">Copy link</button><button id="native-share" hidden>Share…</button><span id="share-info" class="note"></span></div>
+          <div id="qr-box" class="qr-box" hidden>
+            <canvas id="qr" aria-label="QR code for the gift link"></canvas>
+            <button id="qr-dl">Download QR</button>
+          </div>
+          <p id="qr-note" class="note" hidden></p>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <!-- selected-flower toolbar -->
+  <div class="tools" id="sel-tools" hidden>
+    <div class="tools-row"><strong>Selected flower</strong><div id="sel-colors" class="swatches"></div></div>
+    <div class="tools-row">
+      <button data-act="smaller" aria-label="Smaller">−</button><button data-act="bigger" aria-label="Bigger">+</button>
+      <button data-act="front">To front</button>
+      <label class="btn" for="fl-photo">Photo in flower</label><input id="fl-photo" type="file" accept="image/*" hidden>
+      <button data-act="nophoto" id="nophoto" hidden>Remove photo</button>
+      <button data-act="del" class="danger">Remove</button>
+    </div>
+    <input id="fl-note" maxlength="80" placeholder="A tiny note for this flower (optional)">
+    <small id="fl-meaning"></small>
+  </div>
+</div>
+
+<!-- ============ UNLOCK (password) ============ -->
+<div id="unlock" class="center-screen" hidden>
+  <div class="card">
+    <h2>A private gift</h2>
+    <p>Type the password they gave you to open it.</p>
+    <form id="unlock-form"><input id="unlock-pw" type="password" placeholder="Password" autocomplete="current-password"><button class="primary">Open</button></form>
+    <p id="unlock-err" class="err" role="alert"></p>
+  </div>
+</div>
+
+<!-- ============ GIFT VIEW ============ -->
+<div id="gift" hidden>
+  <div id="envelope" class="envelope" role="button" tabindex="0">
+    <div class="flap"></div><div class="seal" id="seal"></div>
+    <p>A gift for <b id="env-to"></b><br><small id="env-sub">tap to open</small></p>
+  </div>
+  <div id="reveal" hidden>
+    <div id="gift-stage" class="stage"></div>
+    <div id="bubble" class="bubble" hidden></div>
+    <p class="hint">Tap a flower to see what it means</p>
+    <article class="letter paper" id="letter-card"><h3 id="g-to"></h3><p id="g-text"></p><p class="sig" id="g-from"></p><div id="g-seal" class="g-seal"></div></article>
+    <div id="g-photos" class="polaroids"></div>
+    <div id="g-meanings" class="meanings"></div>
+    <div class="row center">
+      <button id="back" class="primary" hidden>Back to editing</button>
+      <button id="reply-btn" class="primary" hidden>Send a bouquet back</button>
+      <button id="mine-btn" hidden>Make my own bouquet</button>
+      <button id="replay">Replay</button>
+      <button id="read" hidden>Read aloud</button>
+      <button id="gift-img">Save as image</button>
+      <button id="print-g">Print card</button>
+      <button id="offline-g">Offline copy</button>
+    </div>
+  </div>
+  </div>
+
+<div id="print-root" aria-hidden="true"></div>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
