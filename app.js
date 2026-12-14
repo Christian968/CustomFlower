@@ -418,7 +418,7 @@ $('#read').onclick = () => {
 let timer = 0;
 const dueMs = () => S.date ? new Date(S.date + 'T00:00:00').getTime() : 0;
 const fmtDate = () => new Date(S.date + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-function show(id) { if (canSpeak) speechSynthesis.cancel(); ['builder', 'unlock', 'gift'].forEach(x => $('#' + x).hidden = x !== id); window.scrollTo(0, 0); }
+function show(id) { if (canSpeak) speechSynthesis.cancel(); ['landing', 'builder', 'unlock', 'gift'].forEach(x => $('#' + x).hidden = x !== id); window.scrollTo(0, 0); }
 function showGift(preview) {
   previewing = preview; clearInterval(timer); show('gift'); paintTheme(S.theme);
   $('#reveal').hidden = true; $('#envelope').hidden = false; $('#env-to').textContent = S.to || 'you';
@@ -520,7 +520,17 @@ function initExtras() {
     } catch { alert('Sorry, this gift link looks broken.'); history.replaceState(null, '', location.pathname + location.search); S = blank(); currentCode = ''; }
   }
   initExtras(); load(); paintTheme(S.theme); syncUI();
+  hero(); $('#enter-note').textContent = S.fl.length ? 'Your draft is saved on this device.' : '';
+  $('#enter').onclick = () => { show('builder'); window.scrollTo(0, 0); };
+  show('landing'); $('#enter').focus({ preventScroll: true });
 })();
+
+function hero() {
+  const heads = [['tulip', '#e8506a', 95, 70, 78], ['rose', '#f48fb1', 150, 48, 92], ['daisy', '#ffffff', 205, 78, 78], ['peony', '#ffd54f', 122, 104, 64], ['cherry', '#b388eb', 180, 108, 62]];
+  const stems = heads.map(([, , x, y]) => `<path d="M${x} ${y + 30} Q${(x + 150) / 2} 215 150 262" stroke="#6b8a5a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join('');
+  const fl = heads.map(([t, c, x, y, s], i) => `<svg class="hf" style="--i:${i}" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" viewBox="0 0 100 100">${FLOWERS[t].svg(c)}</svg>`).join('');
+  $('#hero').innerHTML = `<svg viewBox="0 0 300 300"><g>${stems}</g>${fl}<path d="M92 218 Q150 236 208 218 L168 300 L132 300Z" fill="#f7c6d0" stroke="#d9a4b0" stroke-width="1.2"/></svg>`;
+}
 
 // tapping anywhere in the settings panel (except the flower palette) puts the flower toolbar away
 $('.panel').addEventListener('click', e => { if (selected >= 0 && !e.target.closest('#palette')) { selected = -1; draw(); updateTools(); } });
